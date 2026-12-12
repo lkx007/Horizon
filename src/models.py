@@ -361,17 +361,20 @@ class TelegramConfig(BaseModel):
 
 
 class TwitterConfig(BaseModel):
-    """Twitter source configuration.
+    """Twitter / X source configuration.
 
-    Two modes are supported:
-    - "apify": Use Apify scweet actor (requires APIFY_TOKEN, more reliable)
-    - "playwright": Use Playwright + browser cookies (free, no token needed)
+    Three modes are supported:
+    - "x-api": Official X API v2 recent search (requires X_BEARER_TOKEN)
+    - "apify": Apify scweet actor (requires APIFY_TOKEN)
+    - "playwright": Playwright plus browser cookies (local only; not for Actions)
 
-    `keywords` uses Apify search mode. Playwright logs a warning and skips them.
+    `keywords` are separate searches. Playwright logs a warning and skips them.
+    In x-api mode each account is its own recent-search query, and
+    ``fetch_limit`` is the maximum posts requested from that query.
     """
 
     enabled: bool = True
-    mode: str = "apify"  # "apify" or "playwright"
+    mode: str = "apify"  # "x-api", "apify", or "playwright"
     users: List[str] = Field(default_factory=list)
     keywords: List[str] = Field(default_factory=list)
     fetch_limit: int = 10
@@ -381,12 +384,27 @@ class TwitterConfig(BaseModel):
     max_replies_per_tweet: int = 3
     max_tweets_to_expand: int = 10
     reply_min_likes: int = 0
+    exclude_replies: bool = True
+    exclude_retweets: bool = True
     # Apify settings (used when mode == "apify")
     apify_token_env: str = "APIFY_TOKEN"
     actor_id: str = "altimis~scweet"
+    # Official X API settings (used when mode == "x-api")
+    bearer_token_env: str = "X_BEARER_TOKEN"
     # Playwright settings (used when mode == "playwright")
     cookie_dir: str = "data"
     cookie_file_pattern: str = "x_cookies_*.json"
+
+    @field_validator("mode")
+    @classmethod
+    def validate_mode(cls, value: str) -> str:
+        normalized = value.strip().lower()
+        allowed = {"x-api", "apify", "playwright"}
+        if normalized not in allowed:
+            raise ValueError(
+                "twitter.mode must be one of: x-api, apify, playwright"
+            )
+        return normalized
 
 
 class OpenBBWatchlist(BaseModel):

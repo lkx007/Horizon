@@ -27,6 +27,7 @@ from .scrapers.reddit import RedditScraper
 from .scrapers.telegram import TelegramScraper
 from .scrapers.twitter import TwitterScraper
 from .scrapers.twitter_playwright import TwitterPlaywrightScraper
+from .scrapers.x_api import XApiScraper
 from .scrapers.openbb import OpenBBScraper
 from .scrapers.ossinsight import OSSInsightScraper
 from .scrapers.gdelt import GDELTScraper
@@ -714,11 +715,13 @@ class HorizonOrchestrator:
                         ),
                     )
 
-            # Twitter (Apify or Playwright mode)
+            # Twitter / X (official API, Apify, or Playwright)
             if self.config.sources.twitter and self.config.sources.twitter.enabled:
                 tw_cfg = self.config.sources.twitter
                 if tw_cfg.mode == "playwright":
                     twitter_scraper = TwitterPlaywrightScraper(tw_cfg)
+                elif tw_cfg.mode == "x-api":
+                    twitter_scraper = XApiScraper(tw_cfg, client)
                 else:
                     twitter_scraper = TwitterScraper(tw_cfg, client)
                 schedule_one(
@@ -1301,6 +1304,11 @@ class HorizonOrchestrator:
         """
         tw_cfg = self.config.sources.twitter
         if not tw_cfg or not tw_cfg.enabled or not tw_cfg.fetch_reply_text:
+            return
+        if tw_cfg.mode == "x-api":
+            self.console.print(
+                "   [yellow]Reply expansion is not available for X API mode.[/yellow]"
+            )
             return
 
         from .models import SourceType

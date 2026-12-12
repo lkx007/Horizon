@@ -216,6 +216,20 @@ Behavior:
 
 ## Twitter
 
+X posts can be read in three modes.
+
+| Mode | Module | Access |
+| --- | --- | --- |
+| `x-api` | `src/scrapers/x_api.py` | Official recent search, `GET https://api.x.com/2/tweets/search/recent`. Pay-per-use. Set `X_BEARER_TOKEN`. |
+| `apify` | `src/scrapers/twitter.py` | Apify actor `altimis~scweet`. Set `APIFY_TOKEN`. |
+| `playwright` | `src/scrapers/twitter_playwright.py` | Local browser cookies. Not used by GitHub Actions. |
+
+The scheduled digest uses `x-api`. Each configured account is a separate recent-search query, so a busy account does not crowd a quiet lab out of one shared result page. `fetch_limit` is the maximum posts requested from each query (the API accepts 10–100). `start_time` is the profile's collection cutoff. Replies and reposts are excluded when `exclude_replies` and `exclude_retweets` are true. There is no like-count filter. A missing or blank bearer token fails this source with `credentials` and leaves every other source running. The scraper does not call unofficial X frontends.
+
+Post URLs are `https://x.com/{username}/status/{id}`. The author line is `Name (@username)`.
+
+### Apify
+
 **File**: `src/scrapers/twitter.py`
 
 Uses the [Apify](https://apify.com) platform to bypass Twitter's anti-scraping measures. The actor `altimis~scweet` is called via the Apify REST API.
@@ -234,6 +248,7 @@ When users are configured, a single profile run fetches their timelines together
 ```json
 {
   "enabled": true,
+  "mode": "apify",
   "users": ["karpathy", "ylecun"],
   "keywords": ["LLM", "open source"],
   "fetch_limit": 10,

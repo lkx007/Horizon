@@ -228,6 +228,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           LWN_KEY: ${{ secrets.LWN_KEY }}
+          # Official X API recent search (pay-per-use). An empty value fails
+          # only the X source; news, blogs, finance, and AI Native still run.
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
         run: |
           if [ "${{ steps.plan.outputs.dry_run }}" = "true" ]; then
             uv run horizon --hours 24 --dry-run --digest-date "${{ steps.plan.outputs.digest_date }}"

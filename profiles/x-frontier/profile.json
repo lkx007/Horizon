@@ -1,0 +1,26 @@
+{
+  "id": "x-frontier",
+  "name": "X AI frontier",
+  "display_names": {
+    "zh": "X 上的 AI 前沿",
+    "en": "X AI frontier"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 12000,
+    "enrichment_max_chars": 8000,
+    "sampling": "prefix"
+  },
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      }
+    ]
+  }
+}
