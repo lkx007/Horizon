@@ -145,6 +145,7 @@ def test_github_runtime_keeps_schedule_model_and_adds_ai_native(monkeypatch):
         "tech-blog",
         "finance-news",
         "ai-native",
+        "x-frontier",
     ]
     assert [section.id for section in config.digest.topic_sections["ai-native"]] == [
         "ai-native-product",

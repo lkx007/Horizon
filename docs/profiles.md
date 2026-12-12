@@ -23,6 +23,7 @@ rather than process the item with all of them.
 | `finance-news` | Markets, macroeconomics, company finance, and economically material policy | Summary and background; direct impact when useful |
 | `ai-creator` | AI developments with potential for content creation | Summary; timely hooks, content angles, and community discussion when useful |
 | `ai-native` | First-hand AI-native product design, human-AI team workflows, and implementation cases with failures | Why it is worth reading, when it applies, how to try it, and which outcomes are sourced versus claimed |
+| `x-frontier` | Substantive X posts from labs, researchers, and engineering teams: launches, agent and AI-native engineering, and industry developments | A short summary grounded in the post, with the post URL, author, and time |
 
 Start with a built-in profile, then adjust its prompts or blocks to match your reading needs.
 
@@ -271,7 +272,9 @@ profile may set `processing.profile_settings.<id>.time_window_hours` to use a
 different window. Sources that can route to several profiles are fetched with
 the widest of those windows. An item is then eligible only for profiles whose
 window still contains it, so an older item from a shared source cannot be
-selected for a shorter profile. Optional balanced digest limits such as
+selected for a shorter profile. `ai-native` uses 168 hours. `x-frontier` does
+not set its own window, so X posts use the default 24 hours and are not pulled
+into the AI Native week. Optional balanced digest limits such as
 `category_groups` and `max_items` belong to the top-level `digest` configuration
 and run after profile filtering and topic deduplication.
 

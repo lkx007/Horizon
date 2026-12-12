@@ -34,6 +34,10 @@
         "threshold": 7.0,
         "topic_dedup": false,
         "time_window_hours": 168
+      },
+      "x-frontier": {
+        "threshold": 7.0,
+        "topic_dedup": true
       }
     }
   },
@@ -470,6 +474,57 @@
           "profile": ["tech-news", "finance-news"]
         }
       ]
+    },
+    "twitter": {
+      "enabled": true,
+      "mode": "x-api",
+      "users": [
+        "OpenAI",
+        "OpenAIDevs",
+        "AnthropicAI",
+        "claudeai",
+        "GoogleDeepMind",
+        "GoogleAI",
+        "GeminiApp",
+        "AIatMeta",
+        "SpaceXSI",
+        "MistralAI",
+        "deepseek_ai",
+        "Alibaba_Qwen",
+        "Kimi_Moonshot",
+        "Zai_org",
+        "MiniMax_AI",
+        "StepFun_ai",
+        "TencentHunyuan",
+        "huggingface",
+        "LangChain",
+        "SierraPlatform",
+        "sama",
+        "gdb",
+        "karpathy",
+        "ylecun",
+        "satyanadella",
+        "DrJimFan",
+        "demishassabis",
+        "AndrewYNg",
+        "fchollet",
+        "simonw",
+        "swyx",
+        "ClementDelangue",
+        "btaylor",
+        "hwchase17",
+        "AmandaAskell",
+        "_jasonwei",
+        "UberEng",
+        "dotey"
+      ],
+      "keywords": [],
+      "fetch_limit": 10,
+      "exclude_replies": true,
+      "exclude_retweets": true,
+      "fetch_reply_text": false,
+      "profile": "x-frontier",
+      "bearer_token_env": "X_BEARER_TOKEN"
     }
   },
   "collection": {
@@ -481,7 +536,8 @@
       "tech-news",
       "tech-blog",
       "finance-news",
-      "ai-native"
+      "ai-native",
+      "x-frontier"
     ],
     "topic_sections": {
       "ai-native": [
@@ -507,6 +563,32 @@
           "display_names": {
             "zh": "落地案例、方法与失败教训",
             "en": "Implementation cases, methods, and failures"
+          }
+        }
+      ],
+      "x-frontier": [
+        {
+          "id": "x-frontier-launch",
+          "name": "Model and product launches",
+          "display_names": {
+            "zh": "模型与产品发布",
+            "en": "Model and product launches"
+          }
+        },
+        {
+          "id": "x-frontier-practice",
+          "name": "Agents and AI-native engineering",
+          "display_names": {
+            "zh": "Agent 与 AI Native 工程",
+            "en": "Agents and AI-native engineering"
+          }
+        },
+        {
+          "id": "x-frontier-industry",
+          "name": "Industry developments",
+          "display_names": {
+            "zh": "行业动态",
+            "en": "Industry developments"
           }
         }
       ]

@@ -1,11 +1,14 @@
 # Twitter / X Cookie 配置指南（Playwright 模式）
 
-Horizon 支持两种 Twitter 抓取方式：
+定时的 GitHub Actions 日报不用这份 Cookie。它使用 `sources.twitter.mode` = `x-api` 和密钥 `X_BEARER_TOKEN`。Cookie 抓取会过期，不适合无人值守的定时任务。
+
+Horizon 支持的 Twitter 抓取方式：
 
 | 方式 | 成本 | 稳定性 | 适用场景 |
 |------|------|--------|----------|
-| **Apify** (默认) | 需订阅 ($49/月起) | ⭐⭐⭐ 高 | 生产环境、大量账号 |
-| **Playwright + Cookie** (免费) | 免费 | ⭐⭐ 中 | 个人使用、少量账号 |
+| **X API** (`mode: x-api`) | 按帖计费 | 高 | GitHub Actions 定时日报 |
+| **Apify** (本地配置默认) | 需订阅 | 高 | 已有 Apify token 时 |
+| **Playwright + Cookie** (免费) | 免费 | 中 | 个人本机、少量账号 |
 
 本文档介绍免费方案的配置方法。
 

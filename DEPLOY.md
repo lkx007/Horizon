@@ -56,6 +56,7 @@ Add these under **Settings → Secrets and variables → Actions**. Do not commi
 | --- | --- | --- |
 | `DASHSCOPE_API_KEY` | Required / 必填 | Current provider is `ali` (`api_key_env`). DashScope API key from Alibaba Cloud / 百炼, not a `crsr_…` Cursor key. |
 | `LWN_KEY` | Optional / 可选 | LWN full-text feed is enabled in `config.github.json`. |
+| `X_BEARER_TOKEN` | Required for X posts / 抓取 X 时必填 | Official X API recent search. Pay-per-use post reads from [console.x.com](https://console.x.com). If this secret is empty, the X source fails and the other sections still publish. |
 | `OPENAI_API_KEY` | Unused / 未使用 | Mapped only so a later provider switch does not require a workflow edit. |
 | `ANTHROPIC_API_KEY` | Unused / 未使用 | Same as OpenAI. |
 | `GOOGLE_API_KEY` | Unused / 未使用 | Same as OpenAI. |

@@ -511,13 +511,22 @@ Telegram scraping uses the public web preview at `https://t.me/s/<channel>`, so 
 
 ### Twitter
 
-Requires an [Apify](https://apify.com) account. Set `APIFY_TOKEN` in your `.env` file. The free tier includes $5/month of credit, enough for roughly 20,000 tweets.
+The GitHub Actions digest uses official X API recent search (`"mode": "x-api"`). Set the Actions secret `X_BEARER_TOKEN` to a bearer token from [console.x.com](https://console.x.com) with post-read credits. Reads are pay-per-use. If the secret is missing, that source fails and the rest of the digest still runs.
+
+`x-frontier` does not set `time_window_hours`, so those posts use the default 24-hour window. The AI Native profile stays on 168 hours. Tech news, tech blogs, and finance stay on the default window. A longer X window would reprint the same posts: the Actions runner does not keep earlier `data/summaries/`, and a URL already printed yesterday is not removed. Recent search can see seven days, but `start_time` is this 24-hour cutoff.
+
+Each account is its own query. `fetch_limit` is the per-account cap. Keywords are extra searches, not a filter on those accounts, and an open keyword such as `AI` is a paid firehose. The runtime list leaves `keywords` empty.
+
+Apify (`"mode": "apify"`, `APIFY_TOKEN`) remains available for a local config. Its free tier includes $5/month of credit, enough for roughly 20,000 tweets.
+
+Apify example:
 
 ```json
 {
   "sources": {
     "twitter": {
       "enabled": true,
+      "mode": "apify",
       "users": ["karpathy", "ylecun"],
       "keywords": ["LLM", "open source"],
       "fetch_limit": 10,
